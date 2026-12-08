@@ -1,0 +1,5 @@
+# Clay County Business Directory — clay-county-business-directory.supportmylocalcommunity.com
+User-agent: *
+Allow: /
+
+Sitemap: https://clay-county-business-directory.supportmylocalcommunity.com/sitemap.xml
