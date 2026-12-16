@@ -1,0 +1,36 @@
+name: Bake directory listings
+
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/bake-directory.mjs'
+      - '.github/workflows/bake-directory.yml'
+      - 'config.js'
+
+permissions:
+  contents: write
+
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Bake listings into index.html
+        run: node scripts/bake-directory.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Bake directory listings into index.html"
+          git push
