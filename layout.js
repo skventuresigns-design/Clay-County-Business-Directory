@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function initDirectory() {
     const grid = document.getElementById('directory-grid');
     if (!grid) return;
-    grid.innerHTML = '<p style="text-align:center;">Loading Community Data...</p>';
+       if (!grid.children.length) grid.innerHTML = '<p style="text-align:center;">Loading Community Data...</p>';
 
     Papa.parse(baseCsvUrl, {
         download: true,
